@@ -261,7 +261,7 @@
         <h1>디동이의 사랑하우스 비서실</h1>
         <p class="sub">
           <span class="date">2026.11.30 기준</span>
-          <span class="cnt" id="subLine">전체 <b>13건</b> · 카드를 눌러 자세히 보기</span>
+          <span class="cnt" id="subLine">전체 <b>14건</b> · 카드를 눌러 자세히 보기</span>
         </p>
       </div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="밤 모드로 전환">
@@ -277,9 +277,9 @@
     </div>
 
     <div class="tabs" role="tablist" aria-label="업무 구분 필터">
-      <button class="tab" role="tab" aria-selected="true" aria-label="전체 13건" data-filter="all">전체<span class="n">13</span></button>
+      <button class="tab" role="tab" aria-selected="true" aria-label="전체 14건" data-filter="all">전체<span class="n">14</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-label="공구·협업 8건" data-filter="collab">공구·협업<span class="n">8</span></button>
-      <button class="tab" role="tab" aria-selected="false" aria-label="정산·입금 4건" data-filter="settle">정산·입금<span class="n">4</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-label="정산·입금 5건" data-filter="settle">정산·입금<span class="n">5</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-label="일정·기타 1건" data-filter="etc">일정·기타<span class="n">1</span></button>
     </div>
   </header>
@@ -289,13 +289,13 @@
     <div class="stat s-prog"><span class="k">진행·예정</span><span class="v">3</span></div>
     <div class="stat s-reply"><span class="k">답장 대기</span><span class="v">5</span></div>
     <div class="stat s-settle"><span class="k">정산 대기</span><span class="v">2</span></div>
-    <div class="stat s-done"><span class="k">정산 완료</span><span class="v">2</span></div>
+    <div class="stat s-done"><span class="k">정산 완료</span><span class="v">3</span></div>
   </div>
 
   <ul class="list" id="list"></ul>
   <div class="empty" id="empty" hidden>해당하는 카드가 없어요.</div>
 
-  <footer>2026년 11월 30일 기준 · 디동이가 모아 둔 13건이에요</footer>
+  <footer>2026년 11월 30일 기준 · 디동이가 모아 둔 14건이에요</footer>
 </div>
 
 <script>
@@ -380,11 +380,12 @@
     {
       cat: "collab", status: "reply", badge: "답장 대기",
       icon: "🎨", title: "SP삼화 이지필 시공 캐러셀",
-      summary: "12/21~27 주간 역제안 · 회신 대기",
+      summary: "11/30 리마인드 발송 · 회신 대기",
       detail: [
         ["브랜드", "SP삼화 · 대행사 크리에이팁"],
         ["조건", "이지필 시공 캐러셀 · 회색 스트링포켓 2개 페인팅 · 2차 영구 활용 · 원고 사전 검수 필수 · 공식몰 최대 8만 원 제품 지원"],
-        ["다음 할 일", "12/21~27 주간 역제안 회신 대기 · 프라이머 2회+이지필 4회 이상, 최소 하루 건조"]
+        ["진행", "11/26 12/21~27 주간 역제안 → 11/30 리마인드 메일 재발송"],
+        ["다음 할 일", "답장 대기 · 프라이머 2회+이지필 4회 이상, 최소 하루 건조"]
       ]
     },
     {
@@ -410,21 +411,32 @@
     {
       cat: "collab", status: "prog", badge: "계약서 확인 전",
       icon: "🧴", title: "마르스랩스 몬스터겔",
-      summary: "쿠팡추천템 숏폼 · 제품 발송 완료",
+      summary: "수령 확인 DM 완료 · 내일 기획안 작성 예정",
       detail: [
         ["브랜드", "마르스랩스"],
         ["조건", "‘쿠팡추천템’ 숏폼 45초 이내 · 자막·음성 필수 · 게시 6개월 · 인포크 쿠팡 링크 1개월 · 게시 익월 15일 정산"],
-        ["다음 할 일", "카톡 모두의싸인 계약서 제3·4·9조(계약금액·업로드 채널·2차 활용 기간) 공란 대조 확인 · 제품은 11/24 발송 완료"]
+        ["진행", "11/24 제품 발송 → 11/30 제품 수령 · 수령 확인 DM 발송 완료"],
+        ["다음 할 일", "12/1 기획안 작성 예정 · 카톡 모두의싸인 계약서 제3·4·9조(계약금액·업로드 채널·2차 활용 기간) 공란 대조 확인"]
+      ]
+    },
+    {
+      cat: "settle", status: "done", badge: "정산 완료",
+      icon: "🎄", title: "루씨아이 (크리스마스 트리)",
+      summary: "원고료 정산 완료 · 입금 확인",
+      detail: [
+        ["브랜드", "루씨아이"],
+        ["진행", "크리스마스 트리 릴스 11/6 업로드 · 링크·PA 코드·클린본 전달 · 정산 서류 발송 완료"],
+        ["완료", "원고료 입금 확인 완료 (11/30) — 추가 조치 없음"]
       ]
     },
     {
       cat: "settle", status: "settle", badge: "입금 대기",
-      icon: "🎄", title: "루씨아이 & YJ팩토리(쿠쿠)",
+      icon: "♻️", title: "YJ팩토리 (쿠쿠 음식물처리기)",
       summary: "정산 서류 접수 완료 · 입금 대기",
       detail: [
-        ["브랜드", "루씨아이 · YJ팩토리(쿠쿠)"],
-        ["진행", "루씨아이 크리스마스 트리 릴스 11/6 업로드 · YJ팩토리 쿠쿠 음식물처리기 · 정산 서류 발송 완료"],
-        ["다음 할 일", "원고료 입금 확인 (11/16 기준 루씨아이 10일·YJ 25일 무응답)"]
+        ["브랜드", "YJ팩토리 (쿠쿠)"],
+        ["진행", "쿠쿠 음식물처리기 협업 · 정산 서류 접수 완료"],
+        ["다음 할 일", "원고료 입금 확인 — 서류 접수 후 회신 없음, 입금되면 완료 처리"]
       ]
     },
     {
