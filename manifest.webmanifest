@@ -1,0 +1,16 @@
+{
+  "name": "디동이의 사랑하우스 비서실",
+  "short_name": "사랑하우스 비서실",
+  "description": "사랑하우스 공구·협업·정산 현황을 한눈에 보는 모바일 대시보드",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F4",
+  "theme_color": "#FAF8F4",
+  "lang": "ko",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
