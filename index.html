@@ -260,8 +260,8 @@
       <div class="head-txt">
         <h1>디동이의 사랑하우스 비서실</h1>
         <p class="sub">
-          <span class="date">2026.11.30 기준</span>
-          <span class="cnt" id="subLine">전체 <b>14건</b> · 카드를 눌러 자세히 보기</span>
+          <span class="date">2026.12.01 기준</span>
+          <span class="cnt" id="subLine">전체 <b>15건</b> · 카드를 눌러 자세히 보기</span>
         </p>
       </div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="밤 모드로 전환">
@@ -277,17 +277,17 @@
     </div>
 
     <div class="tabs" role="tablist" aria-label="업무 구분 필터">
-      <button class="tab" role="tab" aria-selected="true" aria-label="전체 14건" data-filter="all">전체<span class="n">14</span></button>
-      <button class="tab" role="tab" aria-selected="false" aria-label="공구·협업 8건" data-filter="collab">공구·협업<span class="n">8</span></button>
+      <button class="tab" role="tab" aria-selected="true" aria-label="전체 15건" data-filter="all">전체<span class="n">15</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-label="공구·협업 9건" data-filter="collab">공구·협업<span class="n">9</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-label="정산·입금 5건" data-filter="settle">정산·입금<span class="n">5</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-label="일정·기타 1건" data-filter="etc">일정·기타<span class="n">1</span></button>
     </div>
   </header>
 
   <div class="stats" aria-label="상태별 요약">
-    <div class="stat s-open"><span class="k">오픈 임박</span><span class="v">1</span></div>
-    <div class="stat s-prog"><span class="k">진행·예정</span><span class="v">3</span></div>
-    <div class="stat s-reply"><span class="k">답장 대기</span><span class="v">5</span></div>
+    <div class="stat s-open"><span class="k">오픈 임박</span><span class="v">0</span></div>
+    <div class="stat s-prog"><span class="k">진행·예정</span><span class="v">6</span></div>
+    <div class="stat s-reply"><span class="k">답장 대기</span><span class="v">4</span></div>
     <div class="stat s-settle"><span class="k">정산 대기</span><span class="v">2</span></div>
     <div class="stat s-done"><span class="k">정산 완료</span><span class="v">3</span></div>
   </div>
@@ -295,7 +295,7 @@
   <ul class="list" id="list"></ul>
   <div class="empty" id="empty" hidden>해당하는 카드가 없어요.</div>
 
-  <footer>2026년 11월 30일 기준 · 디동이가 모아 둔 14건이에요</footer>
+  <footer>2026년 12월 1일 기준 · 디동이가 모아 둔 15건이에요</footer>
 </div>
 
 <script>
@@ -326,14 +326,26 @@
 
   var ITEMS = [
     {
-      cat: "collab", status: "open", badge: "내일 10시 오픈",
+      cat: "collab", status: "prog", badge: "공구 진행 중",
       icon: "🎋", title: "주브(JUVE) 부채 장식 공구",
-      summary: "12/1~3 · 39,900원 무배 · 4종 · 선착순 10명 + 추첨 10명",
+      summary: "12/1 10시 오픈 · 12/3까지 · 39,900원 무배 · 4종",
       detail: [
         ["브랜드", "주브(JUVE) · 인스타 매니챗 키워드 ‘부채’"],
         ["공구가", "39,900원 · 무료배송"],
+        ["일정", "2026-12-01(월) 10:00 오픈 ~ 12-03(수) 마감 · 진행 중"],
         ["구성", "블랙 80·100cm / 베이지 80·100cm 4종 · 블랙 100cm만 바로 발송 10개 한정, 이후 12월 셋째 주 순차 배송"],
-        ["다음 할 일", "12/1 오전 10시 오픈 · 결제 완료 시간 기준 선착순 10명 + 전체 추첨 10명(구매완료+번호 뒷자리 인증, N페이 5,000원 20명)"]
+        ["다음 할 일", "12/3 마감 · 결제 완료 시간 기준 선착순 10명 + 전체 추첨 10명(구매완료+번호 뒷자리 인증, N페이 5,000원 20명) → 마감 후 당첨 안내·배송 정리"]
+      ]
+    },
+    {
+      cat: "collab", status: "prog", badge: "사진 마감 D-2",
+      icon: "🍽️", title: "오늘의집 수저세트 공구",
+      summary: "12/7~13 공구 · 12/3(목)까지 사진 촬영·전달 마감",
+      detail: [
+        ["브랜드", "오늘의집 기획전 (수저세트)"],
+        ["일정", "2026-12-07(월) ~ 12-13(일) 7일간"],
+        ["진행", "12/1 카톡으로 공구 계약 서명 연락 수신 · 링크 판매 + 기획전 전체 판매 수익 정산 방식"],
+        ["다음 할 일", "12/3(목)까지 제품 사진 촬영·전달 마감 → 공구 링크·콘텐츠 준비"]
       ]
     },
     {
@@ -378,14 +390,14 @@
       ]
     },
     {
-      cat: "collab", status: "reply", badge: "답장 대기",
+      cat: "collab", status: "prog", badge: "12/14~20 확정",
       icon: "🎨", title: "SP삼화 이지필 시공 캐러셀",
-      summary: "11/30 리마인드 발송 · 회신 대기",
+      summary: "12/1 진행 확정 · 공식몰 구매 후 시공 준비",
       detail: [
         ["브랜드", "SP삼화 · 대행사 크리에이팁"],
         ["조건", "이지필 시공 캐러셀 · 회색 스트링포켓 2개 페인팅 · 2차 영구 활용 · 원고 사전 검수 필수 · 공식몰 최대 8만 원 제품 지원"],
-        ["진행", "11/26 12/21~27 주간 역제안 → 11/30 리마인드 메일 재발송"],
-        ["다음 할 일", "답장 대기 · 프라이머 2회+이지필 4회 이상, 최소 하루 건조"]
+        ["진행", "11/26 12/21~27 주간 역제안 → 12/1 담당자 ‘12/14~20 주간으로 진행’ 확정 회신 · 진행 주간 12/14(월)~12/20(일)"],
+        ["다음 할 일", "공식몰에서 최대 8만 원 내 페인트·도구 구매 후 구매내역 증빙 회신 → 시공 촬영(프라이머 2회+이지필 4회 이상, 최소 하루 건조) → 원고 검수"]
       ]
     },
     {
@@ -409,14 +421,15 @@
       ]
     },
     {
-      cat: "collab", status: "prog", badge: "계약서 확인 전",
+      cat: "collab", status: "prog", badge: "촬영·초안 전달 예정",
       icon: "🧴", title: "마르스랩스 몬스터겔",
-      summary: "수령 확인 DM 완료 · 내일 기획안 작성 예정",
+      summary: "계약 서명 완료 · 3종 45초 대본 완성",
       detail: [
         ["브랜드", "마르스랩스"],
-        ["조건", "‘쿠팡추천템’ 숏폼 45초 이내 · 자막·음성 필수 · 게시 6개월 · 인포크 쿠팡 링크 1개월 · 게시 익월 15일 정산"],
-        ["진행", "11/24 제품 발송 → 11/30 제품 수령 · 수령 확인 DM 발송 완료"],
-        ["다음 할 일", "12/1 기획안 작성 예정 · 카톡 모두의싸인 계약서 제3·4·9조(계약금액·업로드 채널·2차 활용 기간) 공란 대조 확인"]
+        ["제품", "브릭글로 파워 수세미 · 몬스터겔 왕돌이 · 몬스터겔 화이트겔 3종"],
+        ["조건", "‘쿠팡추천템’ 숏폼 45초 이내 · 제품당 MUST SHOT 1개 + ‘내 상황 한 마디’ · 자막·음성 필수 · 게시 6개월 · 인포크 쿠팡 링크 1개월 · 게시 익월 15일 정산"],
+        ["진행", "카톡 모두의싸인 계약서 서명 완료 · 11/30 제품 수령 → 2026 최신 가이드 반영해 45초 플롯·대본 작성 완료"],
+        ["다음 할 일", "3종 촬영 후 초안 전달 → 가이드 대조 검수 · 게시 익월 15일 정산"]
       ]
     },
     {
@@ -476,6 +489,25 @@
   var empty = document.getElementById("empty");
   var subLine = document.getElementById("subLine");
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+
+  /* 상태·분류 숫자는 카드 데이터에서 계산해 화면과 항상 맞춘다 */
+  (function syncCounts() {
+    var byStatus = { open: 0, prog: 0, reply: 0, settle: 0, done: 0 };
+    var byCat = { all: ITEMS.length, collab: 0, settle: 0, etc: 0 };
+    ITEMS.forEach(function (it) {
+      if (byStatus[it.status] != null) byStatus[it.status]++;
+      if (byCat[it.cat] != null) byCat[it.cat]++;
+    });
+    Object.keys(byStatus).forEach(function (k) {
+      var el = document.querySelector(".stat.s-" + k + " .v");
+      if (el) el.textContent = byStatus[k];
+    });
+    tabs.forEach(function (t) {
+      var n = t.querySelector(".n");
+      if (n) n.textContent = byCat[t.dataset.filter];
+      t.setAttribute("aria-label", CAT_LABEL[t.dataset.filter] + " " + byCat[t.dataset.filter] + "건");
+    });
+  })();
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
