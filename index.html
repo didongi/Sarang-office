@@ -44,6 +44,7 @@
     --tt-bg:#FFFDFA; --tt-line:#E7DFD1; --tt-fg:#7C7264;
     --open-bg:#FBE4DA; --open-fg:#B75B36;
     --prog-bg:#E6F0E7; --prog-fg:#4C7A59;
+    --edit-bg:#F6E6E4; --edit-fg:#9A5E58;
     --reply-bg:#F1EADE; --reply-fg:#8A7A5E;
     --settle-bg:#FBEBD6; --settle-fg:#AC7730;
     --done-bg:#E9EEF2; --done-fg:#5C7488;
@@ -69,6 +70,7 @@
     --tt-bg:#26221B; --tt-line:#3A342A; --tt-fg:#D6CBB6;
     --open-bg:#4A2A1C; --open-fg:#F2A681;
     --prog-bg:#22362A; --prog-fg:#94C7A3;
+    --edit-bg:#3A2A28; --edit-fg:#E0A9A2;
     --reply-bg:#332C1F; --reply-fg:#D6C193;
     --settle-bg:#3B2D18; --settle-fg:#E6B96C;
     --done-bg:#252D33; --done-fg:#A2BAC8;
@@ -195,6 +197,7 @@
   }
   .badge.open{background:var(--open-bg);color:var(--open-fg);}
   .badge.prog{background:var(--prog-bg);color:var(--prog-fg);}
+  .badge.edit{background:var(--edit-bg);color:var(--edit-fg);}
   .badge.reply{background:var(--reply-bg);color:var(--reply-fg);}
   .badge.settle{background:var(--settle-bg);color:var(--settle-fg);}
   .badge.done{background:var(--done-bg);color:var(--done-fg);}
@@ -260,8 +263,8 @@
       <div class="head-txt">
         <h1>디동이의 사랑하우스 비서실</h1>
         <p class="sub">
-          <span class="date">2026.12.02 기준</span>
-          <span class="cnt" id="subLine">전체 <b>15건</b> · 카드를 눌러 자세히 보기</span>
+          <span class="date">2026.12.04 기준</span>
+          <span class="cnt" id="subLine">전체 <b>19건</b> · 카드를 눌러 자세히 보기</span>
         </p>
       </div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="밤 모드로 전환">
@@ -277,10 +280,10 @@
     </div>
 
     <div class="tabs" role="tablist" aria-label="업무 구분 필터">
-      <button class="tab" role="tab" aria-selected="true" aria-label="전체 15건" data-filter="all">전체<span class="n">15</span></button>
+      <button class="tab" role="tab" aria-selected="true" aria-label="전체 19건" data-filter="all">전체<span class="n">19</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-label="공구·협업 9건" data-filter="collab">공구·협업<span class="n">9</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-label="정산·입금 5건" data-filter="settle">정산·입금<span class="n">5</span></button>
-      <button class="tab" role="tab" aria-selected="false" aria-label="일정·기타 1건" data-filter="etc">일정·기타<span class="n">1</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-label="일정·기타 5건" data-filter="etc">일정·기타<span class="n">5</span></button>
     </div>
   </header>
 
@@ -295,7 +298,7 @@
   <ul class="list" id="list"></ul>
   <div class="empty" id="empty" hidden>해당하는 카드가 없어요.</div>
 
-  <footer>2026년 12월 2일 기준 · 디동이가 모아 둔 15건이에요</footer>
+  <footer>2026년 12월 4일 기준 · 디동이가 모아 둔 19건이에요</footer>
 </div>
 
 <script>
@@ -325,6 +328,48 @@
   var CAT_LABEL = { all: "전체", collab: "공구·협업", settle: "정산·입금", etc: "일정·기타" };
 
   var ITEMS = [
+    {
+      cat: "etc", status: "prog", badge: "편집 대기", badgeCls: "edit",
+      icon: "💡", title: "거실 식탁 조명 → 코쿤 램프 교체",
+      summary: "식탁 등을 코쿤 램프로 바꾼 과정 편집 · 컷은 찍어 둠",
+      detail: [
+        ["구분", "집 꾸미기 릴스 · 사랑하우스 자체 콘텐츠"],
+        ["소재", "거실 식탁 위 조명을 코쿤 램프로 교체한 과정"],
+        ["다음 할 일", "교체 과정 컷 편집 → 자막·사운드 → 릴스 업로드"]
+      ]
+    },
+    {
+      cat: "etc", status: "prog", badge: "편집 대기", badgeCls: "edit",
+      icon: "🪵", title: "새 책상 · 거실 식탁 입고 릴스",
+      summary: "새로 들어온 책상과 거실 식탁 소개·배치 편집",
+      detail: [
+        ["구분", "집 꾸미기 릴스 · 사랑하우스 자체 콘텐츠"],
+        ["소재", "새로 들어온 책상과 거실 식탁 — 입고부터 배치까지"],
+        ["다음 할 일", "입고 → 배치 순서로 편집 · 자막 정리 후 업로드"]
+      ]
+    },
+    {
+      cat: "etc", status: "prog", badge: "편집 대기", badgeCls: "edit",
+      icon: "🗄️", title: "깁스(Gibbs) 빈티지 수납장 언박싱 & 스타일링",
+      summary: "비닐 뜯는 컷 촬영 완료 · 자막·구매처만 넣는 심플 릴스",
+      detail: [
+        ["구분", "빈티지 가구 릴스 · 사랑하우스 자체 콘텐츠"],
+        ["소재", "영국 빈티지 깁스(Herbert E. Gibbs) 티크 수납장 — 비닐 뜯는 컷은 미리 촬영 완료"],
+        ["구성", "언박싱 → 수납장 위 장식(스타일링)까지 · 긴 설명 없이 자막 + 구매처 정보만"],
+        ["다음 할 일", "장식 컷까지 촬영 → 자막·구매처 정보 넣어 심플하게 편집 · 업로드"]
+      ]
+    },
+    {
+      cat: "etc", status: "prog", badge: "추가 촬영·편집", badgeCls: "edit",
+      icon: "🛋️", title: "아카리(Akari) 조명 언박싱 & 세팅",
+      summary: "언박싱 촬영 완료 · 사이드보드 세팅 컷 추가 촬영 후 편집",
+      detail: [
+        ["구분", "집 꾸미기 릴스 · 사랑하우스 자체 콘텐츠"],
+        ["소재", "제주 카페에서 눈여겨보던 희귀 디자인 아카리(Akari) 조명을 중고로 양도받아 집에서 언박싱 — 언박싱 촬영 완료"],
+        ["구성", "언박싱 → 사이드보드 위에 세팅한 컷"],
+        ["다음 할 일", "사이드보드 세팅 컷 추가 촬영 → 편집 · 업로드"]
+      ]
+    },
     {
       cat: "collab", status: "prog", badge: "공구 진행 중",
       icon: "🎋", title: "주브(JUVE) 부채 장식 공구",
@@ -532,7 +577,7 @@
         '<span class="body">' +
           '<span class="row1">' +
             '<span class="title">' + esc(it.title) + "</span>" +
-            '<span class="badge ' + it.status + '">' + esc(it.badge) + "</span>" +
+            '<span class="badge ' + (it.badgeCls || it.status) + '">' + esc(it.badge) + "</span>" +
           "</span>" +
           '<span class="sum">' + esc(it.summary) + "</span>" +
         "</span>" +
