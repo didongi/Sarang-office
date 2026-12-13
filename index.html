@@ -48,6 +48,7 @@
     --reply-bg:#F1EADE; --reply-fg:#8A7A5E;
     --settle-bg:#FBEBD6; --settle-fg:#AC7730;
     --done-bg:#E9EEF2; --done-fg:#5C7488;
+    --prio-bg:#FBEBCD; --prio-fg:#8F5D14; --prio-line:#DFAF63; --prio-tile:#FBF0DB;
     color-scheme: light;
   }
   html[data-theme="dark"]{
@@ -74,6 +75,7 @@
     --reply-bg:#332C1F; --reply-fg:#D6C193;
     --settle-bg:#3B2D18; --settle-fg:#E6B96C;
     --done-bg:#252D33; --done-fg:#A2BAC8;
+    --prio-bg:#3A2B13; --prio-fg:#EFBF75; --prio-line:#7C5B26; --prio-tile:#2F2511;
     color-scheme: dark;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -140,6 +142,7 @@
   .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);}
   .tab[aria-selected="true"] .n{opacity:.8;}
   .tab:active{transform:translateY(.5px);}
+  .tab.tab-pri{border-color:var(--prio-line);background:var(--prio-bg);color:var(--prio-fg);}
 
   /* ── summary stats ── */
   .stats{
@@ -201,6 +204,16 @@
   .badge.reply{background:var(--reply-bg);color:var(--reply-fg);}
   .badge.settle{background:var(--settle-bg);color:var(--settle-fg);}
   .badge.done{background:var(--done-bg);color:var(--done-fg);}
+  .badge.pri{background:var(--prio-bg);color:var(--prio-fg);}
+
+  /* ── 내일 최우선 카드 ── */
+  .card.pri{border-color:var(--prio-line);box-shadow:0 1px 2px rgba(150,105,40,.10),0 12px 24px -17px rgba(150,105,40,.55);}
+  html[data-theme="dark"] .card.pri{box-shadow:0 1px 2px rgba(0,0,0,.32),0 12px 24px -17px rgba(223,175,99,.35);}
+  .card.pri .ic{background:var(--prio-tile);box-shadow:inset 0 0 0 1.5px var(--prio-line);}
+  .prio-k{display:block;font-size:10.5px;font-weight:800;letter-spacing:-0.2px;color:var(--prio-fg);margin:0 0 3px;}
+  .sep{list-style:none;display:flex;align-items:center;gap:9px;padding:5px 6px 0;font-size:11px;font-weight:700;letter-spacing:-0.2px;color:var(--ink3);}
+  .sep::before,.sep::after{content:"";height:1px;flex:1 1 auto;background:var(--line);}
+  .sep[hidden]{display:none;}
   .sum{
     margin:3px 0 0;font-size:12px;color:var(--ink2);letter-spacing:-0.2px;line-height:1.45;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -263,7 +276,7 @@
       <div class="head-txt">
         <h1>디동이의 사랑하우스 비서실</h1>
         <p class="sub">
-          <span class="date">2026.12.04 기준</span>
+          <span class="date">2026.12.13 기준 · 내일(12/14 월) 최우선 2건 반영</span>
           <span class="cnt" id="subLine">전체 <b>19건</b> · 카드를 눌러 자세히 보기</span>
         </p>
       </div>
@@ -281,6 +294,7 @@
 
     <div class="tabs" role="tablist" aria-label="업무 구분 필터">
       <button class="tab" role="tab" aria-selected="true" aria-label="전체 19건" data-filter="all">전체<span class="n">19</span></button>
+      <button class="tab tab-pri" role="tab" aria-selected="false" aria-label="내일 최우선 2건" data-filter="pri">📌 내일 최우선<span class="n">2</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-label="공구·협업 9건" data-filter="collab">공구·협업<span class="n">9</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-label="정산·입금 5건" data-filter="settle">정산·입금<span class="n">5</span></button>
       <button class="tab" role="tab" aria-selected="false" aria-label="일정·기타 5건" data-filter="etc">일정·기타<span class="n">5</span></button>
@@ -289,7 +303,7 @@
 
   <div class="stats" aria-label="상태별 요약">
     <div class="stat s-open"><span class="k">오픈 임박</span><span class="v">0</span></div>
-    <div class="stat s-prog"><span class="k">진행·예정</span><span class="v">6</span></div>
+    <div class="stat s-prog"><span class="k">진행·예정</span><span class="v">10</span></div>
     <div class="stat s-reply"><span class="k">답장 대기</span><span class="v">4</span></div>
     <div class="stat s-settle"><span class="k">정산 대기</span><span class="v">1</span></div>
     <div class="stat s-done"><span class="k">정산 완료</span><span class="v">4</span></div>
@@ -298,7 +312,7 @@
   <ul class="list" id="list"></ul>
   <div class="empty" id="empty" hidden>해당하는 카드가 없어요.</div>
 
-  <footer>2026년 12월 4일 기준 · 디동이가 모아 둔 19건이에요</footer>
+  <footer>2026년 12월 13일 기준 · 내일(12/14 월) 최우선 2건을 맨 위에 올렸어요 · 디동이가 모아 둔 19건</footer>
 </div>
 
 <script>
@@ -325,9 +339,36 @@
     applyTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
 
-  var CAT_LABEL = { all: "전체", collab: "공구·협업", settle: "정산·입금", etc: "일정·기타" };
+  var CAT_LABEL = { all: "전체", pri: "내일 최우선", collab: "공구·협업", settle: "정산·입금", etc: "일정·기타" };
 
   var ITEMS = [
+    /* ── 2026-12-14(월) 최우선 2건 ── */
+    {
+      cat: "collab", status: "prog", pri: 1, badge: "촬영 준비", badgeCls: "pri",
+      icon: "🎨", title: "SP삼화 이지필 시공 캐러셀",
+      summary: "사진 + 짧은 영상 캐러셀 촬영 준비 · 12/14~20 업로드 확정",
+      detail: [
+        ["브랜드", "SP삼화(삼화페인트) · 대행사 크리에이팁"],
+        ["일정", "업로드 확정 주간 2026-12-14(월)~12-20(일) · 시공은 12/14~15 이틀에 나눠 프라이머 2회 + 이지필 4회 이상 도장 (최소 하루 건조)"],
+        ["콘텐츠", "시공 과정 사진과 짧은 영상을 섞은 캐러셀 · 대상은 회색 스트링 포켓 3단 선반 (윗칸 28번 미드나잇 씨 쇼어 · 가운데 그레이 · 아래칸 29번 리치 브라운)"],
+        ["조건", "2차 영구 활용 · 원고 사전 검수 필수 · 공식몰 제품 구매비 지원 (구매·증빙 제출 완료)"],
+        ["다음 할 일", "12/14(월) 사진·짧은 영상 촬영 준비 — 시공 전·프라이머·도장·완성 컷 리스트와 촬영 동선 정리 → 12/15 촬영·원고 검수 요청"]
+      ]
+    },
+    {
+      cat: "collab", status: "prog", pri: 2, badge: "촬영+편집", badgeCls: "pri",
+      icon: "🧴", title: "마르스랩스 몬스터겔",
+      summary: "촬영 기획안 14컷대로 촬영 → 편집까지 12/14(월) 마무리",
+      detail: [
+        ["브랜드", "마르스랩스"],
+        ["제품", "브릭글로 파워 수세미 · 몬스터겔 왕돌이 · 화이트겔 3종"],
+        ["기획안", "촬영 기획안 PDF 14컷 — 도입 0~4초 / 수세미 4~16초 / 왕돌이 16~30초 / 화이트겔 30~42초 / 마무리 42~47초 · ★MUST SHOT 5곳"],
+        ["조건", "‘쿠팡추천템’ 숏폼 45초 이내 · 제품당 MUST SHOT + ‘내 상황 한 마디’ · 자막·음성 필수 · 게시 6개월 · 인포크 쿠팡 링크 1개월 · 게시 익월 15일 정산"],
+        ["촬영 주의", "화이트겔 컷은 벽지 연출 금지 · 비포·애프터 동일 각도·거리 · 버틴 무게는 실측 숫자로 자막·음성"],
+        ["다음 할 일", "12/14(월) 기획안대로 촬영 → 편집까지 완료 · 담당자에게 초안 메일 제출 (평일 2~3일 내 피드백)"]
+      ]
+    },
+
     {
       cat: "etc", status: "prog", badge: "편집 대기", badgeCls: "edit",
       icon: "💡", title: "거실 식탁 조명 → 코쿤 램프 교체",
@@ -371,26 +412,26 @@
       ]
     },
     {
-      cat: "collab", status: "prog", badge: "공구 진행 중",
+      cat: "collab", status: "prog", badge: "공구 마감",
       icon: "🎋", title: "주브(JUVE) 부채 장식 공구",
-      summary: "12/1 10시 오픈 · 12/3까지 · 39,900원 무배 · 4종",
+      summary: "12/1~4 마감 · 선착순·추첨 10명 정리",
       detail: [
         ["브랜드", "주브(JUVE) · 인스타 매니챗 키워드 ‘부채’"],
         ["공구가", "39,900원 · 무료배송"],
-        ["일정", "2026-12-01(월) 10:00 오픈 ~ 12-03(수) 마감 · 진행 중"],
+        ["일정", "2026-12-01(월) 10:00 오픈 ~ 12-04(금) 24:00 마감 (하루 연장)"],
         ["구성", "블랙 80·100cm / 베이지 80·100cm 4종 · 블랙 100cm만 바로 발송 10개 한정, 이후 12월 셋째 주 순차 배송"],
-        ["다음 할 일", "12/3 마감 · 결제 완료 시간 기준 선착순 10명 + 전체 추첨 10명(구매완료+번호 뒷자리 인증, N페이 5,000원 20명) → 마감 후 당첨 안내·배송 정리"]
+        ["다음 할 일", "12/4 마감 · 결제 완료 시간 기준 선착순 10명 + 전체 추첨 10명(구매완료+번호 뒷자리 인증, N페이 5,000원 20명) → 당첨 안내·포인트 선물·배송 정리"]
       ]
     },
     {
-      cat: "collab", status: "prog", badge: "사진 마감 D-2",
+      cat: "collab", status: "prog", badge: "12/13 오늘 마감",
       icon: "🍽️", title: "오늘의집 수저세트 공구",
-      summary: "12/7~13 공구 · 12/3(목)까지 사진 촬영·전달 마감",
+      summary: "12/7~13 공구 · 오늘 자정 마감",
       detail: [
         ["브랜드", "오늘의집 기획전 (수저세트)"],
         ["일정", "2026-12-07(월) ~ 12-13(일) 7일간"],
         ["진행", "12/1 카톡으로 공구 계약 서명 연락 수신 · 링크 판매 + 기획전 전체 판매 수익 정산 방식"],
-        ["다음 할 일", "12/3(목)까지 제품 사진 촬영·전달 마감 → 공구 링크·콘텐츠 준비"]
+        ["다음 할 일", "12/13 자정 공구 마감 확인 → 마감 후 정산·샘플 반납 정리"]
       ]
     },
     {
@@ -435,18 +476,6 @@
       ]
     },
     {
-      cat: "collab", status: "prog", badge: "12/14~20 확정",
-      icon: "🎨", title: "SP삼화 이지필 시공 캐러셀",
-      summary: "12/14~20 시공 확정 · 12/1 구매내역 증빙 제출 완료",
-      detail: [
-        ["브랜드", "SP삼화 · 대행사 크리에이팁"],
-        ["조건", "이지필 시공 캐러셀 · 회색 스트링포켓 2개 페인팅 · 2차 영구 활용 · 원고 사전 검수 필수 · 공식몰 제품 구매비 지원"],
-        ["일정", "12/1 담당자 ‘12/14~20 주간으로 진행’ 확정 · 시공 주간 12/14(월)~12/20(일) (11/26 12/21~27 역제안 후 조정)"],
-        ["증빙", "12/1 공식몰에서 페인트·도구 구매 후 구매내역 증빙 제출 완료 · 담당자 확인 회신 대기"],
-        ["다음 할 일", "시공 촬영(프라이머 2회+이지필 4회 이상, 최소 하루 건조) → 원고 검수"]
-      ]
-    },
-    {
       cat: "collab", status: "reply", badge: "답장 대기",
       icon: "🧊", title: "Hyper 3D (Solbridge)",
       summary: "11/25 역제안 발송 · 회신 대기",
@@ -464,18 +493,6 @@
         ["브랜드", "EezyCollab (Hi3D AI)"],
         ["조건", "Hi3D AI 영상 1건 · 6개월 Ad Code · 2차 편집·광고 활용 · 30일 Link in Bio"],
         ["다음 할 일", "11/23 견적 발송 → 회신 대기 (11/26 기준 4일째 무회신)"]
-      ]
-    },
-    {
-      cat: "collab", status: "prog", badge: "촬영·초안 전달 예정",
-      icon: "🧴", title: "마르스랩스 몬스터겔",
-      summary: "계약 서명 완료 · 3종 45초 대본 완성",
-      detail: [
-        ["브랜드", "마르스랩스"],
-        ["제품", "브릭글로 파워 수세미 · 몬스터겔 왕돌이 · 몬스터겔 화이트겔 3종"],
-        ["조건", "‘쿠팡추천템’ 숏폼 45초 이내 · 제품당 MUST SHOT 1개 + ‘내 상황 한 마디’ · 자막·음성 필수 · 게시 6개월 · 인포크 쿠팡 링크 1개월 · 게시 익월 15일 정산"],
-        ["진행", "카톡 모두의싸인 계약서 서명 완료 · 11/30 제품 수령 → 2026 최신 가이드 반영해 45초 플롯·대본 작성 완료"],
-        ["다음 할 일", "3종 촬영 후 초안 전달 → 가이드 대조 검수 · 게시 익월 15일 정산"]
       ]
     },
     {
@@ -539,10 +556,11 @@
   /* 상태·분류 숫자는 카드 데이터에서 계산해 화면과 항상 맞춘다 */
   (function syncCounts() {
     var byStatus = { open: 0, prog: 0, reply: 0, settle: 0, done: 0 };
-    var byCat = { all: ITEMS.length, collab: 0, settle: 0, etc: 0 };
+    var byCat = { all: ITEMS.length, pri: 0, collab: 0, settle: 0, etc: 0 };
     ITEMS.forEach(function (it) {
       if (byStatus[it.status] != null) byStatus[it.status]++;
       if (byCat[it.cat] != null) byCat[it.cat]++;
+      if (it.pri) byCat.pri++;
     });
     Object.keys(byStatus).forEach(function (k) {
       var el = document.querySelector(".stat.s-" + k + " .v");
@@ -561,9 +579,10 @@
 
   ITEMS.forEach(function (it, i) {
     var li = document.createElement("li");
-    li.className = "card";
+    li.className = "card" + (it.pri ? " pri" : "");
     li.dataset.cat = it.cat;
     li.dataset.status = it.status;
+    li.dataset.pri = it.pri || "";
 
     var rows = it.detail.map(function (r) {
       var cls = r[0] === "다음 할 일" ? "d-row todo" : "d-row";
@@ -575,6 +594,7 @@
       '<button class="head" type="button" aria-expanded="false" aria-controls="d' + i + '">' +
         '<span class="ic" aria-hidden="true">' + it.icon + "</span>" +
         '<span class="body">' +
+          (it.pri ? '<span class="prio-k">📌 12/14(월) 최우선 ' + it.pri + '</span>' : '') +
           '<span class="row1">' +
             '<span class="title">' + esc(it.title) + "</span>" +
             '<span class="badge ' + (it.badgeCls || it.status) + '">' + esc(it.badge) + "</span>" +
@@ -596,15 +616,25 @@
     list.appendChild(li);
   });
 
-  var cards = Array.prototype.slice.call(list.children);
+  /* 최우선 카드 다음에 구분선을 넣어 눈에 띄게 */
+  var sep = document.createElement("li");
+  sep.className = "sep";
+  sep.innerHTML = "<span>그 밖의 진행·요청 건</span>";
+  var firstOther = Array.prototype.slice.call(list.children).filter(function (c) {
+    return !c.dataset.pri;
+  })[0];
+  if (firstOther) list.insertBefore(sep, firstOther);
+
+  var cards = Array.prototype.slice.call(list.querySelectorAll(".card"));
 
   function applyFilter(key) {
     var shown = 0;
     cards.forEach(function (c) {
-      var ok = key === "all" || c.dataset.cat === key;
+      var ok = key === "all" || (key === "pri" ? c.dataset.pri !== "" : c.dataset.cat === key);
       c.classList.toggle("hide", !ok);
       if (ok) shown++;
     });
+    sep.hidden = !(key === "all" || key === "collab");
     empty.hidden = shown !== 0;
     subLine.innerHTML = key === "all"
       ? CAT_LABEL.all + " <b>" + shown + "건</b> · 카드를 눌러 자세히 보기"
